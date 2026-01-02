@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chavs Designs | Desarrollador Front-End</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+            font-family: "Inter", sans-serif;
+            background-color: #020617;
+        }
+
+        .cyber-grid {
+            background-image: linear-gradient(to right, rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black, transparent 90%);
+        }
+
+        .glow-pulse {
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); filter: blur(60px); }
+            50% { opacity: 0.5; transform: scale(1.2); filter: blur(80px); }
+        }
+
+        .float-animation {
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- CORRECCIÓN DE IMÁGENES Y GIFS --- */
+        .project-image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #0f172a;
+        }
+
+        /* La imagen estática está arriba por defecto */
+        .project-img-static {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: opacity 0.5s ease;
+            position: absolute;
+            inset: 0;
+            z-index: 2; 
+        }
+
+        /* El GIF está abajo esperando */
+        .project-img-animated {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        /* Cuando el usuario pasa el mouse sobre la tarjeta del proyecto */
+        .project-card:hover .project-img-static {
+            opacity: 0; /* Desvanece la imagen fija para mostrar el GIF */
+        }
+
+        /* --- HABILIDADES CON HOVER Y DESCRIPCIÓN --- */
+        .hover-lift {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .hover-lift:hover {
+            transform: scale(1.05) translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.6);
+            background: rgba(15, 23, 42, 0.9);
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.4);
+        }
+
+        .skill-desc {
+            max-height: 0;
+            opacity: 0;
+            transition: all 0.4s ease-in-out;
+            overflow: hidden;
+            transform: translateY(10px);
+        }
+
+        .hover-lift:hover .skill-desc {
+            max-height: 100px;
+            opacity: 1;
+            margin-top: 0.75rem;
+            transform: translateY(0);
+        }
+
+        .badge {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .live-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(4px);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            color: #3b82f6;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .project-card:hover .live-tag {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+  </head>
+  <body class="text-slate-200 overflow-x-hidden">
+    <!-- Navegación -->
+    <nav
+      class="fixed w-full z-50 bg-slate-950/70 backdrop-blur-xl border-b border-slate-900"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3 group cursor-pointer">
+          <div class="w-10 h-10 text-blue-500">
+            <a href="#home"><img src="img/solo-logo.png" alt="Logo de la página" /></a>
+          </div>
+          <span class="text-xl font-black tracking-tighter text-white"
+            ><a href="#home">CHAVS <span class="text-blue-500">DESIGNS</span></a></span
+          >
+        </div>
+
+        <div
+          class="hidden md:flex items-center space-x-10 text-[10px] font-black uppercase tracking-widest"
+        >
+          <a href="#habilidades" class="hover:text-blue-400 transition-colors"
+            >Habilidades</a
+          >
+          <a href="#proyectos" class="hover:text-blue-400 transition-colors"
+            >Proyectos</a
+          >
+          <a
+            href="#contacto"
+            class="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-500 transition-all shadow-lg shadow-blue-900/40"
+          >
+            Contacto
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section Rediseñado -->
+    <section
+      class="relative min-h-[90vh] lg:min-h-screen flex items-center pt-20 px-6" id="home">
+      <div class="absolute inset-0 cyber-grid opacity-40"></div>
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[40rem] bg-blue-600/20 rounded-full glow-pulse -z-10"
+      ></div>
+
+      <div
+        class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 items-center gap-12 relative z-10"
+      >
+        <!-- Columna Texto -->
+        <div class="order-2 lg:order-1 text-center lg:text-left">
+          <span
+            class="inline-block px-4 py-1.5 mb-6 text-[10px] font-black tracking-[0.3em] text-blue-400 uppercase bg-blue-500/10 border border-blue-500/20 rounded-lg"
+          >
+            Front-End Architecture
+          </span>
+
+          <h1
+            class="text-5xl md:text-7xl xl:text-8xl font-black mb-6 tracking-tighter text-white leading-[0.9]"
+          >
+            ESTÉTICA <br />
+            <span class="text-blue-500">FUNCIONAL</span>
+          </h1>
+
+          <p
+            class="text-base md:text-lg text-slate-400 mb-8 max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed"
+          >
+            Diseño y desarrollo de interfaces de alto impacto. Landing pages
+            creadas con precisión técnica para convertir visitantes en clientes.
+          </p>
+
+          <div
+            class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+          >
+            <a
+              href="#proyectos"
+              class="px-8 py-4 bg-blue-600 text-white font-bold rounded-xl shadow-xl shadow-blue-900/20 hover:scale-105 transition-transform text-center uppercase tracking-widest text-xs"
+            >
+              Ver Proyectos
+            </a>
+            <a
+              href="#contacto"
+              class="px-8 py-4 bg-slate-900 border border-slate-800 text-white font-bold rounded-xl hover:bg-slate-800 transition-colors text-center uppercase tracking-widest text-xs"
+            >
+              Empezar Proyecto
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Logo -->
+        <div
+          class="order-1 lg:order-2 flex justify-center lg:justify-end float-animation"
+        >
+          <div class="relative">
+            <div
+              class="absolute inset-0 bg-blue-500/20 blur-[80px] rounded-full"
+            ></div>
+            <div
+              class="w-56 h-56 md:w-80 md:h-80 lg:w-[32rem] lg:h-[32rem] text-blue-500 relative"
+            >
+              <img
+                src="img/logo001-removebg-preview.png"
+                alt="Logo de la página"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="py-24 px-6 bg-slate-950/50 border-y border-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-16 text-center lg:text-left">
+                <h2 class="text-4xl font-black text-white tracking-tighter uppercase">Stack <span class="text-blue-600">Tecnológico</span></h2>
+                <div class="w-16 h-1.5 bg-blue-600 rounded-full mt-4 lg:ml-0 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- HTML5 -->
+                <div class="hover-lift hover:scale-105 p-8 bg-slate-900/40 border border-slate-800 rounded-3xl flex flex-col items-center lg:items-start gap-4 cursor-pointer">
+                    <div class="w-14 h-14 bg-orange-500/10 rounded-xl flex items-center justify-center text-orange-500 transition-transform group-hover:rotate-12">
+                      <img src="img/html.svg" alt="logo de HTML5">
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-xs">HTML5 Semantic</h4>
+                        <p class="skill-desc text-slate-400 text-xs leading-relaxed font-medium">
+                            Construyo los cimientos de la web con un marcado limpio y semántico que garantiza accesibilidad universal y un SEO impecable.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CSS3 -->
+                <div class="hover-lift hover:scale-105 p-8 bg-slate-900/40 border border-slate-800 rounded-3xl flex flex-col items-center lg:items-start gap-4 cursor-pointer">
+                    <div class="w-14 h-14 bg-blue-500/10 rounded-xl flex items-center justify-center text-blue-500">
+                      <img src="img/css.svg" alt="logo de CSS3">
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-xs">Advanced CSS3</h4>
+                        <p class="skill-desc text-slate-400 text-xs leading-relaxed font-medium">
+                            Doy vida a interfaces visualmente impactantes mediante layouts avanzados de Grid, animaciones personalizadas y diseño adaptativo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- JS -->
+                <div class="hover-lift hover:scale-105 p-8 bg-slate-900/40 border border-slate-800 rounded-3xl flex flex-col items-center lg:items-start gap-4 cursor-pointer">
+                    <div class="w-14 h-14 bg-yellow-500/10 rounded-xl flex items-center justify-center text-yellow-500">
+                      <img src="img/javascript.svg" alt="logo de JavaScript">
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-xs">JavaScript ES6+</h4>
+                        <p class="skill-desc text-slate-400 text-xs leading-relaxed font-medium">
+                            Implemento lógica asíncrona y funcional de última generación para crear experiencias de usuario reactivas, rápidas y fluidas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tailwind -->
+                <div class="hover-lift hover:scale-105 p-8 bg-slate-900/40 border border-slate-800 rounded-3xl flex flex-col items-center lg:items-start gap-4 cursor-pointer">
+                    <div class="w-14 h-14 bg-cyan-400/10 rounded-xl flex items-center justify-center text-cyan-400">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-xs">Tailwind CSS</h4>
+                        <p class="skill-desc text-slate-400 text-xs leading-relaxed font-medium">
+                            Dominio de Utility-First para desarrollar componentes estilizados en tiempo récord, manteniendo un diseño coherente y moderno.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bootstrap -->
+                <div class="hover-lift hover:scale-105 p-8 bg-slate-900/40 border border-slate-800 rounded-3xl flex flex-col items-center lg:items-start gap-4 cursor-pointer">
+                    <div class="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center text-purple-500">
+                      <img src="img/bootstrap.svg" alt="logo de bootstrap">
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-xs">Bootstrap Framework</h4>
+                        <p class="skill-desc text-slate-400 text-xs leading-relaxed font-medium">
+                            Uso eficiente de sistemas de rejilla y componentes robustos para crear aplicaciones empresariales estables y altamente compatibles.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Python -->
+                <div class="hover-lift hover:scale-105 p-8 bg-slate-900/40 border border-slate-800 rounded-3xl flex flex-col items-center lg:items-start gap-4 cursor-pointer">
+                    <div class="w-14 h-14 bg-blue-300/10 rounded-xl flex items-center justify-center text-blue-300">
+                      <img src="img/python.svg" alt="logo de python">
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-xs">Python</h4>
+                        <p class="skill-desc text-slate-400 text-xs leading-relaxed font-medium">
+                            Automatizo procesos complejos y desarrollo lógica de backend para robustecer las aplicaciones desde el núcleo.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="py-24 px-6 bg-slate-950">
+        <div class="max-w-6xl mx-auto">
+            <header class="mb-16">
+                <h1 class="text-4xl font-black tracking-tight mb-2 uppercase text-white">Proyectos <span class="text-blue-500">Recientes</span></h1>
+                <p class="text-slate-400">Pasa el ratón sobre las tarjetas para ver la interactividad.</p>
+            </header>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Proyecto 1 -->
+                <div class="project-card bg-slate-900/50 border border-slate-800 rounded-[2.5rem] p-5 group transition-all duration-500">
+                    <div class="project-image-wrapper mb-6 shadow-2xl">
+                        <div class="live-tag">PREVIEW ANIMADO</div>
+                        <!-- GIF (Abajo) -->
+                        <img src="img/Ecommerce.gif" alt="Demo GIF" class="project-img-animated">
+                        <!-- Estática (Arriba) -->
+                        <img src="img/Ecomerce.png" alt="Static Cover" class="project-img-static">
+                    </div>
+                    <div class="px-2">
+                        <div class="flex gap-2 mb-3">
+                            <span class="badge">E-Commerce</span>
+                            <span class="badge">UI/UX</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 uppercase">Urban Fashion Store</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Experiencia de compra fluida con animaciones y navegaciones optimizadas.</p>
+                        <a href="https://urbanfashionecommerce.netlify.app/" target="_blank" class="inline-flex items-center text-blue-500 font-bold text-xs uppercase tracking-widest hover:text-blue-400 transition-colors">
+                            Explorar Proyecto 
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2 -->
+                <div class="project-card bg-slate-900/50 border border-slate-800 rounded-[2.5rem] p-5 group transition-all duration-500">
+                    <div class="project-image-wrapper mb-6 shadow-2xl">
+                        <div class="live-tag">INTERFAZ ACTIVA</div>
+                        <img src="img/SaaS.gif" alt="Demo GIF" class="project-img-animated">
+                        <img src="img/arquitecturaSaaS.png" alt="Static Cover" class="project-img-static">
+                    </div>
+                    <div class="px-2">
+                        <div class="flex gap-2 mb-3">
+                            <span class="badge">SaaS</span>
+                            <span class="badge">Backend</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 uppercase">Cloud Infrastructure</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Dashboard dinámico con métricas en vivo y respuestas ultra rápidas.</p>
+                        <a href="https://userdashboardweb.netlify.app/" target="_blank" class="inline-flex items-center text-blue-500 font-bold text-xs uppercase tracking-widest hover:text-blue-400 transition-colors">
+                            Explorar Proyecto 
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto (Restaurado como Footer Grande) -->
+    <footer
+      id="contacto"
+      class="py-32 px-6 border-t border-slate-900 bg-slate-950 text-center"
+    >
+      <div class="max-w-7xl mx-auto">
+        <h2
+          class="text-4xl md:text-5xl font-black text-white mb-8 uppercase tracking-tighter"
+        >
+          ¿Listo para escalar tu <br />
+          <span class="text-blue-600">presencia digital?</span>
+        </h2>
+
+        <!-- Correo Grande -->
+        <div class="mb-16">
+           <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-4">¿Tienes un proyecto en mente?</p>
+            <a href="mailto:chavho88@hotmail.com" class="text-3xl font-black text-blue-500 hover:text-blue-400 transition-colors tracking-normal">
+                chavho88@hotmail.com
+            </a>
+        </div>
+
+        <!-- Redes Sociales -->
+        <div class="flex flex-wrap justify-center gap-8 md:gap-12">
+          <a
+            href="https://www.linkedin.com/in/horacio-chaverri-ortega-02049274" target="_blank"
+            class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hover:text-white transition-colors flex items-center gap-2"
+          >
+            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+            LinkedIn
+          </a>
+          <a
+            href="./paginaEnConstrucción.html"
+            class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hover:text-white transition-colors flex items-center gap-2"
+          >
+            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+            Instagram
+          </a>
+          <a
+            href="https://github.com/CHVSDi" target="_blank"
+            class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hover:text-white transition-colors flex items-center gap-2"
+          >
+            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+            GitHub
+          </a>
+        </div>
+
+        <p
+          class="mt-24 text-[10px] font-bold uppercase tracking-widest text-slate-700"
+        >
+          &copy; 2024 Chavs Designs — Arquitectura Front-End
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
